@@ -566,6 +566,235 @@ a {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
 }
 
+.results-page {
+  min-height: 760px;
+  padding: 56px 20px;
+  color: var(--text);
+  background:
+    linear-gradient(var(--page-overlay), var(--page-overlay)),
+    url("./assets/login-background-new.png") center 58% / cover no-repeat;
+}
+
+.results-shell {
+  width: min(980px, calc(100vw - 40px));
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 34px;
+  background: var(--surface-strong);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(20px);
+}
+
+.results-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.results-heading h1 {
+  margin: 4px 0 24px;
+  font-family: Georgia, serif;
+  font-size: 32px;
+}
+
+.results-heading button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.section-kicker {
+  margin: 0;
+  color: var(--muted-text);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.prediction-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgba(224, 74, 74, 0.28);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: rgba(224, 74, 74, 0.1);
+}
+
+.prediction-icon {
+  color: #e04a4a;
+  font-size: 34px;
+}
+
+.prediction-banner h2 {
+  margin: 0;
+  color: #e04a4a;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.prediction-banner p {
+  margin: 2px 0 0;
+  color: var(--muted-text);
+}
+
+.result-section {
+  border-bottom: 1px solid var(--border);
+  padding: 26px 0;
+}
+
+.result-section:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.result-section h2 {
+  margin: 0 0 18px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+}
+
+.prediction-grid {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 40px;
+  color: var(--muted-text);
+}
+
+.prediction-grid p {
+  color: var(--text);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.confidence-detail {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.confidence-detail span {
+  grid-column: 1 / -1;
+}
+
+.confidence-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.25);
+  overflow: hidden;
+}
+
+.confidence-track i {
+  display: block;
+  width: 82%;
+  height: 100%;
+  background: #e04a4a;
+}
+
+.confidence-detail strong {
+  color: #e04a4a;
+}
+
+.evidence-counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.evidence-counts div {
+  display: grid;
+  gap: 8px;
+}
+
+.evidence-counts span {
+  color: var(--muted-text);
+  font-size: 13px;
+}
+
+.evidence-counts strong {
+  font-size: 28px;
+}
+
+.confirmed { color: #58a86b; }
+.unverified { color: #c2a14c; }
+.supporting { color: #58a86b; }
+.contradicting { color: #e04a4a; }
+
+.evidence-columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.evidence-columns article {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  background: var(--surface);
+}
+
+.evidence-columns h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.evidence-columns p {
+  color: var(--muted-text);
+  line-height: 1.5;
+}
+
+.evidence-columns a,
+.source-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.explanation-copy {
+  max-width: 790px;
+  color: var(--muted-text);
+  line-height: 1.65;
+}
+
+.source-links {
+  display: grid;
+  gap: 10px;
+}
+
+.source-links a {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  background: var(--surface);
+}
+
+.confidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.confidence-grid div {
+  display: grid;
+  gap: 6px;
+  color: var(--muted-text);
+}
+
+.confidence-grid strong {
+  color: var(--text);
+  font-size: 20px;
+}
+
 .login-stage {
   min-height: 590px;
   display: grid;
@@ -890,6 +1119,28 @@ footer p {
 
   .analysis-form {
     padding: 24px 18px;
+  }
+
+  .results-page {
+    padding: 30px 14px;
+  }
+
+  .results-shell {
+    width: calc(100vw - 28px);
+    padding: 22px 18px;
+  }
+
+  .prediction-grid,
+  .evidence-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .evidence-counts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .confidence-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .login-stage {

@@ -91,7 +91,7 @@ export default function App() {
         <div className="brand" aria-label="TruthLens AI">
           <img src={truthLensLogo} alt="TruthLens AI" />
         </div>
-        {(page === "home" || page === "about" || page === "analysis") && (
+        {(page === "home" || page === "about" || page === "analysis" || page === "results") && (
           <div className="topbar-actions">
             <button
               className="theme-control"
@@ -109,6 +109,7 @@ export default function App() {
             <button type="button" onClick={() => openPage("home")}>Home</button>
             <button type="button" onClick={() => openPage("about")}>About</button>
             <button type="button" onClick={() => openPage("analysis")}>Content Analysis</button>
+            <button type="button" onClick={() => openPage("results")}>Analysis Result</button>
             <button type="button" onClick={() => openView("login")}>Verify information</button>
           </nav>
         )}
@@ -263,7 +264,10 @@ export default function App() {
                 </button>
               </div>
 
-              <form className="analysis-form" onSubmit={(event) => event.preventDefault()}>
+              <form className="analysis-form" onSubmit={(event) => {
+                event.preventDefault();
+                openPage("results");
+              }}>
                 {analysisMode === "url" ? (
                   <label>
                     <span>Enter news article URL to analyze</span>
@@ -302,6 +306,95 @@ export default function App() {
                 <button className="analyze-button" type="submit">🔍 &nbsp; Analyze Article</button>
               </form>
             </div>
+          </section>
+        </main>
+      ) : page === "results" ? (
+        <main className="results-page">
+          <section className="results-shell">
+            <div className="results-heading">
+              <div>
+                <p className="section-kicker">TRUTHLENS AI REPORT</p>
+                <h1>Automated Verification Results</h1>
+              </div>
+              <button type="button" aria-label="Close results" onClick={() => openPage("analysis")}>×</button>
+            </div>
+
+            <div className="prediction-banner">
+              <span className="prediction-icon">⊗</span>
+              <div>
+                <h2>FLAGGED</h2>
+                <p>Verification Confidence: 82%</p>
+              </div>
+            </div>
+
+            <section className="result-section">
+              <h2>Prediction Details</h2>
+              <div className="prediction-grid">
+                <div>
+                  <span>Submitted Content</span>
+                  <p>{analysisUrl || "The submitted claim requires further source verification."}</p>
+                </div>
+                <div className="confidence-detail">
+                  <span>AI Confidence</span>
+                  <div className="confidence-track"><i /></div>
+                  <strong>82%</strong>
+                </div>
+              </div>
+            </section>
+
+            <section className="result-section evidence-summary">
+              <h2>Evidence Summary</h2>
+              <div className="evidence-counts">
+                <div><span>Confirmed Claims</span><strong className="confirmed">1</strong></div>
+                <div><span>Unverified Claims</span><strong className="unverified">2</strong></div>
+                <div><span>Supporting Evidence</span><strong className="supporting">2</strong></div>
+                <div><span>Contradicting Evidence</span><strong className="contradicting">1</strong></div>
+              </div>
+            </section>
+
+            <section className="result-section">
+              <h2>Supporting &amp; Contradicting Evidence</h2>
+              <div className="evidence-columns">
+                <article>
+                  <h3>Supporting Evidence</h3>
+                  <p>Available source material provides partial corroboration for parts of the claim.</p>
+                  <a href="#source-one">View source 1 ↗</a>
+                </article>
+                <article>
+                  <h3>Contradicting Evidence</h3>
+                  <p>Independent reporting suggests that one reported detail may be incomplete or outdated.</p>
+                  <a href="#source-two">View source 2 ↗</a>
+                </article>
+              </div>
+            </section>
+
+            <section className="result-section">
+              <h2>AI Explanation</h2>
+              <p className="explanation-copy">
+                High-risk language signals were detected and available evidence was insufficient
+                for complete corroboration. Manual verification is recommended before sharing.
+              </p>
+            </section>
+
+            <section className="result-section">
+              <h2>Source Links</h2>
+              <div className="source-links">
+                <a href="#source-one">Source 1 — Primary report <span>↗</span></a>
+                <a href="#source-two">Source 2 — Independent verification <span>↗</span></a>
+              </div>
+            </section>
+
+            <section className="result-section">
+              <h2>AI Confidence Analysis</h2>
+              <div className="confidence-grid">
+                <div><span>Source Reliability</span><strong>50%</strong></div>
+                <div><span>Content Analysis</span><strong>79%</strong></div>
+                <div><span>Fact Check Results</span><strong>90%</strong></div>
+                <div><span>Community Feedback</span><strong>50%</strong></div>
+                <div><span>Temporal Relevance</span><strong>95%</strong></div>
+                <div><span>Cross Reference</span><strong>50%</strong></div>
+              </div>
+            </section>
           </section>
         </main>
       ) : (
