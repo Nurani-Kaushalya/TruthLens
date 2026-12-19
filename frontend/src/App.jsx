@@ -87,7 +87,7 @@ export default function App() {
         <div className="brand" aria-label="TruthLens AI">
           <img src={truthLensLogo} alt="TruthLens AI" />
         </div>
-        {page === "home" && (
+        {(page === "home" || page === "about") && (
           <div className="topbar-actions">
             <button
               className="theme-control"
@@ -103,7 +103,7 @@ export default function App() {
         {menuOpen && (
           <nav className="menu" aria-label="Primary navigation">
             <button type="button" onClick={() => openPage("home")}>Home</button>
-            <button type="button" onClick={() => openPage("home")}>About</button>
+            <button type="button" onClick={() => openPage("about")}>About</button>
             <button type="button" onClick={() => openView("login")}>Verify information</button>
           </nav>
         )}
@@ -173,6 +173,64 @@ export default function App() {
               <h2>Screenshot OCR</h2>
               <p>Upload an image or message screenshot and extract and verify its text.</p>
             </article>
+          </section>
+        </main>
+      ) : page === "about" ? (
+        <main className="about-page">
+          <section className="about-hero">
+            <div className="reference-badge">◎ &nbsp; ABOUT TRUTHLENS AI</div>
+            <h1>Information should be<br /><em>understood</em>, not blindly trusted.</h1>
+            <p>
+              TruthLens AI is an intelligent misinformation analysis platform built to help
+              people evaluate online claims with AI-assisted insight, evidence, and clear explanations.
+            </p>
+          </section>
+
+          <section className="about-content">
+            <article className="about-introduction">
+              <p className="about-label">OUR PURPOSE</p>
+              <h2>A clearer view of digital information</h2>
+              <p>
+                Online information travels faster than ever, while fake news, misleading context,
+                and manipulated claims can make it difficult to decide what to believe. TruthLens AI
+                brings text and URL analysis, source comparison, and explainable results into one
+                accessible platform for Sinhala and English information.
+              </p>
+              <p>
+                Our goal is not to replace professional fact-checkers or present AI output as legal
+                or absolute truth. The platform supports informed decisions by showing relevant
+                evidence and explaining factors behind each assessment.
+              </p>
+            </article>
+
+            <div className="about-card-grid">
+              <article>
+                <span>01</span>
+                <h3>How we help</h3>
+                <p>Analyze submitted text or news URLs and identify suspicious patterns or misleading context.</p>
+              </article>
+              <article>
+                <span>02</span>
+                <h3>Evidence matters</h3>
+                <p>Compare claims with available supporting and contradicting sources rather than relying on a domain name alone.</p>
+              </article>
+              <article>
+                <span>03</span>
+                <h3>Results explained</h3>
+                <p>Present confidence indicators, important text, source links, and explainable AI reasoning.</p>
+              </article>
+            </div>
+
+            <div className="about-principles">
+              <p className="about-label">OUR PRINCIPLES</p>
+              <h2>Responsible, transparent verification</h2>
+              <div>
+                <span>Multilingual</span>
+                <span>Evidence-led</span>
+                <span>Explainable</span>
+                <span>Privacy-aware</span>
+              </div>
+            </div>
           </section>
         </main>
       ) : (
