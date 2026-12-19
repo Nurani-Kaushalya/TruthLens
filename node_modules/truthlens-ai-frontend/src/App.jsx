@@ -36,7 +36,9 @@ function Icon({ name }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cardVisible, setCardVisible] = useState(true);
+  const [page, setPage] = useState("home");
   const [view, setView] = useState("login");
+  const [homeTab, setHomeTab] = useState("url");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -44,11 +46,21 @@ export default function App() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+
+    if (view === "login" || view === "register") {
+      openPage("home");
+    }
   };
 
   const openView = (nextView) => {
     setView(nextView);
     setCardVisible(true);
+    setPage("auth");
+  };
+
+  const openPage = (nextPage) => {
+    setPage(nextPage);
+    setMenuOpen(false);
   };
 
   const titles = {
@@ -74,16 +86,89 @@ export default function App() {
         <div className="brand" aria-label="TruthLens AI">
           <img src={truthLensLogo} alt="TruthLens AI" />
         </div>
+        {page === "home" && (
+          <div className="topbar-actions">
+            <button className="theme-control" type="button" aria-label="Theme">☼</button>
+            <button className="header-login" type="button" onClick={() => openView("login")}>Login</button>
+          </div>
+        )}
         {menuOpen && (
           <nav className="menu" aria-label="Primary navigation">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#verify">Verify information</a>
+            <button type="button" onClick={() => openPage("home")}>Home</button>
+            <button type="button" onClick={() => openPage("home")}>About</button>
+            <button type="button" onClick={() => openView("login")}>Verify information</button>
           </nav>
         )}
       </header>
 
-      <main className="login-stage">
+      {page === "home" ? (
+        <main className="home-page">
+          <section className="reference-hero">
+            <div className="reference-badge">◎ &nbsp; AI-Powered Truth Verification</div>
+            <h1>Verify the <em>truth</em> before you<br />believe it.</h1>
+            <p>
+              TruthLens AI uses advanced AI to detect fake news, bias, and misinformation.
+              Submit a URL, text, or image to start.
+            </p>
+
+            <div className="verification-panel">
+              <div className="verification-tabs" role="tablist">
+                <button className={homeTab === "url" ? "active" : ""} type="button" onClick={() => setHomeTab("url")}>⌁ &nbsp; URL</button>
+                <button className={homeTab === "text" ? "active" : ""} type="button" onClick={() => setHomeTab("text")}>▤ &nbsp; Text</button>
+                <button className={homeTab === "image" ? "active" : ""} type="button" onClick={() => setHomeTab("image")}>▧ &nbsp; Image</button>
+              </div>
+              <div className="verification-content">
+                {homeTab === "url" && (
+                  <>
+                    <label htmlFor="news-url">⌕ &nbsp; Paste a news article or social media link</label>
+                    <div className="verify-row">
+                      <input id="news-url" type="url" placeholder="https://example.com/news-article" />
+                      <button type="button" onClick={() => openView("login")}>Verify</button>
+                    </div>
+                  </>
+                )}
+                {homeTab === "text" && (
+                  <>
+                    <label htmlFor="news-text">⌕ &nbsp; Paste text for analysis</label>
+                    <div className="verify-row">
+                      <textarea id="news-text" placeholder="Paste text here..." />
+                      <button type="button" onClick={() => openView("login")}>Verify</button>
+                    </div>
+                  </>
+                )}
+                {homeTab === "image" && (
+                  <>
+                    <label htmlFor="news-image">Upload an image or screenshot</label>
+                    <div className="verify-row image-row">
+                      <input id="news-image" type="file" accept="image/*" />
+                      <button type="button" onClick={() => openView("login")}>Verify</button>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          </section>
+
+          <section className="reference-features">
+            <article>
+              <span className="feature-icon teal">✓</span>
+              <h2>Global Source Analysis</h2>
+              <p>Cross-reference claims with verified news sources and reputable publications.</p>
+            </article>
+            <article>
+              <span className="feature-icon amber">△</span>
+              <h2>Bias &amp; Sentiment Check</h2>
+              <p>Identify political bias, clickbait, and emotional manipulation techniques.</p>
+            </article>
+            <article>
+              <span className="feature-icon blue">ⓘ</span>
+              <h2>Screenshot OCR</h2>
+              <p>Upload an image or message screenshot and extract and verify its text.</p>
+            </article>
+          </section>
+        </main>
+      ) : (
+        <main className="login-stage">
         {cardVisible ? (
           <section className={`login-card ${view}-card`} aria-labelledby="login-title">
             <button
@@ -199,7 +284,8 @@ export default function App() {
             Open Login
           </button>
         )}
-      </main>
+        </main>
+      )}
 
       <footer>
         <p>© 2026 TruthLens AI. All rights reserved.</p>

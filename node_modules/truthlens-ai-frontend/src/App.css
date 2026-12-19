@@ -101,14 +101,204 @@ a {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
 
+.menu button,
 .menu a {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  text-align: left;
   padding: 10px 12px;
   text-decoration: none;
   border-radius: 6px;
+  cursor: pointer;
 }
 
+.menu button:hover,
 .menu a:hover {
   background: rgba(255, 255, 255, 0.12);
+}
+
+.topbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.theme-control {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.header-login {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 7px;
+  padding: 8px 18px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.home-page {
+  min-height: 760px;
+  color: #fff;
+  background:
+    linear-gradient(rgba(22, 24, 23, 0.82), rgba(22, 24, 23, 0.9)),
+    url("./assets/login-background-new.png") center 58% / cover no-repeat;
+}
+
+.reference-hero {
+  min-height: 625px;
+  padding: 58px 20px 44px;
+  text-align: center;
+}
+
+.reference-badge {
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  backdrop-filter: blur(12px);
+}
+
+.reference-hero h1 {
+  margin: 28px 0 18px;
+  font-size: clamp(48px, 5.5vw, 72px);
+  line-height: 0.98;
+  letter-spacing: -2px;
+}
+
+.reference-hero h1 em {
+  color: #d8d3be;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.reference-hero > p {
+  max-width: 700px;
+  margin: 0 auto 34px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.5;
+}
+
+.verification-panel {
+  width: min(760px, calc(100vw - 40px));
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(39, 42, 40, 0.76);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+  text-align: left;
+}
+
+.verification-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.verification-tabs button {
+  height: 54px;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.64);
+  cursor: pointer;
+}
+
+.verification-tabs button.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 -2px #d8d3be;
+}
+
+.verification-content {
+  padding: 26px 28px 24px;
+}
+
+.verification-content label {
+  display: block;
+  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+}
+
+.verify-row {
+  display: flex;
+  gap: 12px;
+}
+
+.verify-row input,
+.verify-row textarea {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  padding: 12px;
+  outline: 0;
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+}
+
+.verify-row textarea {
+  height: 58px;
+  resize: vertical;
+}
+
+.verify-row button {
+  border: 0;
+  border-radius: 7px;
+  padding: 0 24px;
+  background: #d8d3be;
+  color: #1b1d1c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.image-row input {
+  padding: 9px;
+}
+
+.reference-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 58px;
+  padding: 64px 3.5%;
+  background: rgba(29, 31, 30, 0.92);
+}
+
+.reference-features article {
+  max-width: 330px;
+}
+
+.feature-icon {
+  display: block;
+  margin-bottom: 30px;
+  font-size: 22px;
+}
+
+.feature-icon.teal { color: #55d0c2; }
+.feature-icon.amber { color: #d8bd67; }
+.feature-icon.blue { color: #73aee8; }
+
+.reference-features h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.reference-features p {
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 13px;
+  line-height: 1.55;
 }
 
 .login-stage {
@@ -371,6 +561,37 @@ footer p {
   .brand img {
     width: 68px;
     height: 68px;
+  }
+
+  .reference-hero {
+    min-height: 600px;
+    padding: 42px 14px 34px;
+  }
+
+  .reference-hero h1 {
+    font-size: 43px;
+  }
+
+  .verification-panel {
+    width: calc(100vw - 28px);
+  }
+
+  .verification-content {
+    padding: 22px 16px;
+  }
+
+  .verify-row {
+    flex-direction: column;
+  }
+
+  .verify-row button {
+    height: 42px;
+  }
+
+  .reference-features {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    padding: 50px 24px;
   }
 
   .login-stage {
