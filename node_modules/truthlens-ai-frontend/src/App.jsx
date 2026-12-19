@@ -39,6 +39,7 @@ export default function App() {
   const [page, setPage] = useState("home");
   const [view, setView] = useState("login");
   const [homeTab, setHomeTab] = useState("url");
+  const [theme, setTheme] = useState("dark");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -70,7 +71,7 @@ export default function App() {
   };
 
   return (
-    <div className="login-page">
+    <div className={`login-page ${theme}-theme`}>
       <header className="topbar">
         <button
           className="menu-button"
@@ -88,7 +89,14 @@ export default function App() {
         </div>
         {page === "home" && (
           <div className="topbar-actions">
-            <button className="theme-control" type="button" aria-label="Theme">☼</button>
+            <button
+              className="theme-control"
+              type="button"
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
+            >
+              {theme === "dark" ? "☼" : "☾"}
+            </button>
             <button className="header-login" type="button" onClick={() => openView("login")}>Login</button>
           </div>
         )}
