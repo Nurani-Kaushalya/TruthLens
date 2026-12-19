@@ -140,6 +140,26 @@ a {
   text-shadow: 0 2px 0 rgba(255, 255, 255, 0.18);
 }
 
+.register-card,
+.recovery-card {
+  min-height: 650px;
+  padding-top: 78px;
+}
+
+.register-card h1,
+.recovery-card h1 {
+  margin-bottom: 34px;
+  font-size: 38px;
+}
+
+.card-description {
+  margin: -18px 0 28px;
+  text-align: center;
+  color: rgba(17, 17, 17, 0.82);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
 .close-button {
   position: absolute;
   top: 16px;
@@ -229,6 +249,23 @@ a {
 
 .form-options a {
   text-decoration: none;
+}
+
+.text-button,
+.text-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.text-link {
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
 }
 
 .remember {
@@ -344,6 +381,16 @@ footer p {
   .login-card {
     padding: 88px 28px 32px;
     min-height: 610px;
+  }
+
+  .register-card,
+  .recovery-card {
+    min-height: 610px;
+  }
+
+  .register-card h1,
+  .recovery-card h1 {
+    font-size: 31px;
   }
 
   .form-options {
