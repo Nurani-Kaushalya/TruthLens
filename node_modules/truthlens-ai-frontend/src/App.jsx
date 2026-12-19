@@ -40,6 +40,10 @@ export default function App() {
   const [view, setView] = useState("login");
   const [homeTab, setHomeTab] = useState("url");
   const [theme, setTheme] = useState("dark");
+  const [analysisMode, setAnalysisMode] = useState("url");
+  const [analysisLanguage, setAnalysisLanguage] = useState("auto");
+  const [analysisText, setAnalysisText] = useState("");
+  const [analysisUrl, setAnalysisUrl] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -87,7 +91,7 @@ export default function App() {
         <div className="brand" aria-label="TruthLens AI">
           <img src={truthLensLogo} alt="TruthLens AI" />
         </div>
-        {(page === "home" || page === "about") && (
+        {(page === "home" || page === "about" || page === "analysis") && (
           <div className="topbar-actions">
             <button
               className="theme-control"
@@ -104,6 +108,7 @@ export default function App() {
           <nav className="menu" aria-label="Primary navigation">
             <button type="button" onClick={() => openPage("home")}>Home</button>
             <button type="button" onClick={() => openPage("about")}>About</button>
+            <button type="button" onClick={() => openPage("analysis")}>Content Analysis</button>
             <button type="button" onClick={() => openView("login")}>Verify information</button>
           </nav>
         )}
@@ -230,6 +235,72 @@ export default function App() {
                 <span>Explainable</span>
                 <span>Privacy-aware</span>
               </div>
+            </div>
+          </section>
+        </main>
+      ) : page === "analysis" ? (
+        <main className="analysis-page">
+          <section className="analysis-hero">
+            <div className="reference-badge">◎ &nbsp; TRUTHLENS ANALYSIS</div>
+            <h1>Analyze your <em>information</em></h1>
+            <p>Submit text or a news URL to begin an AI-assisted reliability analysis.</p>
+
+            <div className="analysis-panel">
+              <div className="analysis-tabs" role="tablist">
+                <button
+                  className={analysisMode === "url" ? "active" : ""}
+                  type="button"
+                  onClick={() => setAnalysisMode("url")}
+                >
+                  ⌁ &nbsp; News URL
+                </button>
+                <button
+                  className={analysisMode === "text" ? "active" : ""}
+                  type="button"
+                  onClick={() => setAnalysisMode("text")}
+                >
+                  ▤ &nbsp; Text
+                </button>
+              </div>
+
+              <form className="analysis-form" onSubmit={(event) => event.preventDefault()}>
+                {analysisMode === "url" ? (
+                  <label>
+                    <span>Enter news article URL to analyze</span>
+                    <input
+                      type="url"
+                      value={analysisUrl}
+                      onChange={(event) => setAnalysisUrl(event.target.value)}
+                      placeholder="https://example.com/news-article"
+                      required
+                    />
+                  </label>
+                ) : (
+                  <label>
+                    <span>Enter text content to analyze</span>
+                    <textarea
+                      value={analysisText}
+                      onChange={(event) => setAnalysisText(event.target.value)}
+                      placeholder="Paste the information you want to verify..."
+                      required
+                    />
+                  </label>
+                )}
+
+                <label className="language-field">
+                  <span>Language</span>
+                  <select
+                    value={analysisLanguage}
+                    onChange={(event) => setAnalysisLanguage(event.target.value)}
+                  >
+                    <option value="auto">Auto Detect</option>
+                    <option value="en">English</option>
+                    <option value="si">Sinhala</option>
+                  </select>
+                </label>
+
+                <button className="analyze-button" type="submit">🔍 &nbsp; Analyze Article</button>
+              </form>
             </div>
           </section>
         </main>
