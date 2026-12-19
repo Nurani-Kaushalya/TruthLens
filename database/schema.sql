@@ -1,0 +1,1 @@
+-- TruthLens AI PostgreSQL schema
